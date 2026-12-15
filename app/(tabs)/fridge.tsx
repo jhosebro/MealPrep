@@ -7,7 +7,7 @@ import { neuInset, neuSurface } from "@/lib/neumorphic";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useAuthStore } from "@/stores/authStore";
 import { useFridgeStore } from "@/stores/fridgeStore";
-import { CATEGORIES, FridgeItem, Status } from "@/types";
+import { CATEGORIES, categoryLabel, FridgeItem, Status } from "@/types";
 import { buildFridgeExport, daysLeft, fridgeSections } from "@/utils/fridge";
 import * as Clipboard from "expo-clipboard";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -38,7 +38,7 @@ export default function FridgeScreen() {
   const scheme = (colorScheme ?? "light") as "light" | "dark";
   const colors = Colors[scheme];
   const { user } = useAuthStore();
-  const { items, fetchItems, deleteItem, loading, error } = useFridgeStore();
+  const { items, fetchItems, deleteItem, markEmpty, loading, error } = useFridgeStore();
   const [refreshing, setRefreshing] = useState(false);
   const [selectedCat, setSelectedCat] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -110,7 +110,7 @@ export default function FridgeScreen() {
       try {
         await Share.share({
           message: json,
-          title: "Mi Despensa - Inventario",
+          title: "Mi nevera - Inventario",
         });
       } catch (error) {
         await Clipboard.setStringAsync(json);
@@ -154,12 +154,27 @@ export default function FridgeScreen() {
         </View>
         <Text style={[styles.chevron, { color: colors.textSecondary }]}>›</Text>
       </TouchableOpacity>
+      {item.status !== "empty" && (
+        <TouchableOpacity
+          onPress={() =>
+            markEmpty(item).catch(() =>
+              showAlert("Error", "No se pudo marcar como agotado. Intenta de nuevo."),
+            )
+          }
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel={`Marcar ${item.name} como agotado`}
+          style={styles.iconBtn}
+        >
+          <Ionicons name="remove-circle-outline" size={20} color={colors.danger} />
+        </TouchableOpacity>
+      )}
       <TouchableOpacity
         onPress={() => handleDelete(item.id, item.name)}
         hitSlop={12}
         accessibilityRole="button"
         accessibilityLabel={`Eliminar ${item.name}`}
-        style={{ padding: 4 }}
+        style={styles.iconBtn}
       >
         <Ionicons name="trash-outline" size={18} color={colors.textSecondary} />
       </TouchableOpacity>
@@ -198,12 +213,12 @@ export default function FridgeScreen() {
   const headerComponent = (
     <>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>Mi Despensa</Text>
+        <Text style={[styles.title, { color: colors.text }]}>Mi nevera</Text>
         <View style={styles.headerActions}>
           <View style={[styles.exportButton, neuSurface(scheme, "raised")]}>
             <TouchableOpacity
+              style={styles.exportTouchable}
               onPress={handleExportJSON}
-              hitSlop={12}
               accessibilityRole="button"
               accessibilityLabel="Exportar nevera"
             >
@@ -278,7 +293,7 @@ export default function FridgeScreen() {
             return (
               <ClayChip
                 key={cat}
-                label={cat}
+                label={categoryLabel(cat)}
                 active={selectedCat === cat}
                 onPress={() => setSelectedCat(cat)}
               />
@@ -333,7 +348,7 @@ export default function FridgeScreen() {
         renderSectionHeader={({ section }) => (
           <View style={styles.sectionHeader}>
             <Text style={[styles.sectionTitle, { color: colors.text }]}>
-              {section.title.toUpperCase()}
+              {categoryLabel(section.title).toUpperCase()}
             </Text>
             <Text
               style={[styles.sectionCount, { color: colors.textSecondary }]}
@@ -355,6 +370,12 @@ export default function FridgeScreen() {
 }
 
 const styles = StyleSheet.create({
+  iconBtn: {
+    minWidth: 44,
+    minHeight: 44,
+    justifyContent: "center",
+    alignItems: "center",
+  },
   safe: {
     flex: 1,
   },
@@ -371,9 +392,9 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   addButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -394,11 +415,13 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   exportButton: {
+    height: 44,
+    borderRadius: 22,
+  },
+  exportTouchable: {
+    height: "100%",
     paddingHorizontal: 16,
-    height: 40,
-    borderRadius: 20,
     justifyContent: "center",
-    alignItems: "center",
   },
   exportButtonText: {
     fontSize: 14,

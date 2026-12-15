@@ -101,6 +101,13 @@ Característica: Gestión de la nevera
     Y su consumo total aumenta en 4
     Y su promedio es de 2 días por unidad
 
+  Escenario: Agotar un alimento con un toque desde la lista
+    Dado que tengo 4 und de "Huevos" compradas hace 8 días
+    Cuando toco "Agotado" en "Huevos" desde la lista
+    Entonces "Huevos" queda "Agotado"
+    Y su consumo total aumenta en 4
+    Y su promedio es de 2 días por unidad
+
   Escenario: Guardar de nuevo un alimento ya agotado no recalcula el consumo
     Dado que "Huevos" ya está "Agotado" con consumo total 4
     Cuando lo edito y guardo sin cambios

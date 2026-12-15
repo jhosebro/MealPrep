@@ -84,6 +84,14 @@ export const CATEGORIES = [
   "otros",
 ] as const;
 
+const CATEGORY_LABELS: Record<string, string> = {
+  frutas: "Frutas", verduras: "Verduras", carnes: "Carnes", pescados: "Pescados",
+  lacteos: "Lácteos", granos: "Granos", condimentos: "Condimentos",
+  cereales: "Cereales", ocasionales: "Ocasionales", otros: "Otros",
+};
+// La clave guardada en BD sigue sin tilde; esto es solo para mostrar.
+export const categoryLabel = (c: string) => CATEGORY_LABELS[c] ?? c;
+
 export const UNITS = [
   "und",
   "paq",

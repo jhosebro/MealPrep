@@ -3,6 +3,7 @@ import { cacheStorage } from '@/lib/cache';
 import { create } from 'zustand';
 import { FridgeItem } from '@/types';
 import { fridgeService } from '@/services/fridgeService';
+import { applyConsumption } from '@/utils/fridge';
 
 interface FridgeState {
   items: FridgeItem[];
@@ -12,6 +13,7 @@ interface FridgeState {
   addItem: (userId: string, item: Omit<FridgeItem, 'id' | 'user_id' | 'created_at'>) => Promise<void>;
   updateItem: (id: string, item: Partial<FridgeItem>) => Promise<void>;
   deleteItem: (id: string) => Promise<void>;
+  markEmpty: (item: FridgeItem) => Promise<void>;
   getIngredientNames: () => string[];
 }
 
@@ -71,6 +73,14 @@ export const useFridgeStore = create<FridgeState>()(persist((set, get) => ({
       throw error;
     }
   },
+
+  // Agotar en un toque desde la lista: mismo resultado que poner cantidad 0 en el formulario.
+  markEmpty: (item) =>
+    get().updateItem(item.id, {
+      status: 'empty',
+      quantity: 0,
+      ...applyConsumption(item, 'empty', item.purchase_date),
+    }),
 
   getIngredientNames: () => {
     return get().items.map((item) => item.name);

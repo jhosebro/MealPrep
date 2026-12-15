@@ -47,6 +47,7 @@ export default function TabLayout() {
           tabBarInactiveTintColor: colors.tabIconDefault,
           headerShown: false,
           tabBarButton: HapticTab,
+          tabBarLabelStyle: { fontSize: 12 },
           tabBarStyle: hideTabBar
             ? { display: 'none' }
             : {

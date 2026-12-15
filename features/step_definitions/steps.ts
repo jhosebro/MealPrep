@@ -349,6 +349,10 @@ When(/^edito "([^"]*)", pongo la cantidad en 0 y guardo$/, async function (this:
   await this.loadEdit(item(n).id); this.form.quantity = '0'; await this.saveEdit();
 });
 
+When(/^toco "Agotado" en "([^"]*)" desde la lista$/, async function (n: string) {
+  await fridge().markEmpty(item(n));
+});
+
 Then(/^"([^"]*)" queda "([^"]*)"$/, function (n: string, st: string) { assert.equal(item(n).status, STATUS[st]); });
 
 Then(/^su consumo total aumenta en (\d+)$/, function (this: World, n: string) {
