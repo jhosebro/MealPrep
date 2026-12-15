@@ -7,7 +7,7 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { neuInset } from "@/lib/neumorphic";
 import { fridgeService } from "@/services/fridgeService";
 import { useFridgeStore } from "@/stores/fridgeStore";
-import { CATEGORIES, FridgeItem, Status, STORES, UNITS } from "@/types";
+import { CATEGORIES, categoryLabel, FridgeItem, Status, STORES, UNITS } from "@/types";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
@@ -174,8 +174,8 @@ export default function EditItemScreen() {
           />
         </View>
 
-        <View style={styles.row}>
-          <View style={[styles.field, { flex: 1 }]}>
+        <View>
+          <View style={styles.field}>
             <Text style={[styles.label, { color: colors.text }]}>Cantidad</Text>
             <TextInput
               style={[styles.input, neuInset(scheme), { color: colors.text }]}
@@ -186,9 +186,9 @@ export default function EditItemScreen() {
             />
           </View>
 
-          <View style={[styles.field, { flex: 1, marginLeft: 12 }]}>
+          <View style={styles.field}>
             <Text style={[styles.label, { color: colors.text }]}>Unidad</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            <View style={styles.categoryGrid}>
               {UNITS.map((u) => (
                 <ClayChip
                   key={u}
@@ -198,7 +198,7 @@ export default function EditItemScreen() {
                   style={styles.unitChip}
                 />
               ))}
-            </ScrollView>
+            </View>
           </View>
         </View>
 
@@ -208,7 +208,7 @@ export default function EditItemScreen() {
             {CATEGORIES.map((cat) => (
               <ClayChip
                 key={cat}
-                label={cat}
+                label={categoryLabel(cat)}
                 active={category === cat}
                 onPress={() => setCategory(cat)}
               />
@@ -401,7 +401,6 @@ const styles = StyleSheet.create({
   unitChip: {
     width: 65,
     height: 44,
-    marginRight: 8,
   },
   categoryGrid: {
     flexDirection: "row",

@@ -9,7 +9,7 @@ import { useBudgetStore } from "@/stores/budgetStore";
 import { useFridgeStore } from "@/stores/fridgeStore";
 import { SkeletonList } from "@/components/skeleton";
 import { ClayButton } from "@/components/clay";
-import { CATEGORIES, FridgeItem, Status, STORES } from "@/types";
+import { CATEGORIES, categoryLabel, FridgeItem, Status, STORES } from "@/types";
 import { computeShoppingTotal } from "@/utils/compute-shopping-total";
 import { formatLocalDate } from "@/utils/date";
 import { parseBudgetAmount, shoppingList, storeKey } from "@/utils/shopping";
@@ -483,7 +483,7 @@ export default function ShoppingScreen() {
                       selectedCat === cat && { color: "#fff" },
                     ]}
                   >
-                    {cat}
+                    {categoryLabel(cat)}
                   </Text>
                 </TouchableOpacity>
               );
@@ -665,7 +665,7 @@ export default function ShoppingScreen() {
         renderSectionHeader={({ section }) => (
           <View style={styles.sectionHeader}>
             <Text style={[styles.sectionTitle, { color: colors.text }]}>
-              {section.title.toUpperCase()}
+              {categoryLabel(section.title).toUpperCase()}
             </Text>
             <Text
               style={[styles.sectionCount, { color: colors.textSecondary }]}
