@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ONBOARDING_KEY } from "@/lib/cache";
 import { useAuthStore } from "@/stores/authStore";
@@ -10,8 +10,15 @@ import { Colors } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 
 export default function Index() {
-  const { user, initialize, signOut } = useAuthStore();
+  const { user, initialize, signOut, unlock } = useAuthStore();
   const router = useRouter();
+  const { next } = useLocalSearchParams<{ next?: string }>();
+  // Solo rutas internas: evita redirecciones abiertas con ?next=//otro-sitio.
+  const enter = () => {
+    unlock();
+    const target = typeof next === "string" && next.startsWith("/") && !next.startsWith("//") && next !== "/" ? next : "/(tabs)/home";
+    router.replace(target as any);
+  };
   const colors = Colors[useColorScheme() === "dark" ? "dark" : "light"];
   const [ready, setReady] = useState(false);
   const [biometricFailed, setBiometricFailed] = useState(false);
@@ -31,15 +38,15 @@ export default function Index() {
           if (available) {
             const ok = await biometricService.authenticate();
             if (ok) {
-              router.replace("/(tabs)/home" as any);
+              enter();
             } else {
               setBiometricFailed(true);
             }
           } else {
-            router.replace("/(tabs)/home" as any);
+            enter();
           }
         } else {
-          router.replace("/(tabs)/home" as any);
+          enter();
         }
       };
       checkBiometric();
@@ -70,7 +77,7 @@ export default function Index() {
           onPress={async () => {
             const ok = await biometricService.authenticate();
             if (ok) {
-              router.replace("/(tabs)/home" as any);
+              enter();
             }
           }}
         >

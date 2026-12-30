@@ -11,6 +11,9 @@ interface AuthState {
   user: { id: string; email?: string } | null;
   loading: boolean;
   initialized: boolean;
+  /** Solo en memoria: la app pasó el bloqueo local (huella o contraseña) en este arranque. */
+  unlocked: boolean;
+  unlock: () => void;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signUp: (email: string, password: string) => Promise<{ error: Error | null; needsConfirmation?: boolean }>;
   signOut: () => Promise<void>;
@@ -33,6 +36,9 @@ export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   loading: false,
   initialized: false,
+  unlocked: false,
+
+  unlock: () => set({ unlocked: true }),
 
   signIn: async (email, password) => {
     set({ loading: true });
@@ -44,7 +50,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       set({ loading: false });
       return { error };
     }
-    set({ user: data.user, loading: false, initialized: true });
+    set({ user: data.user, loading: false, initialized: true, unlocked: true });
     return { error: null };
   },
 
@@ -60,7 +66,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       set({ loading: false });
       return { error: null, needsConfirmation: true };
     }
-    set({ user: data.user, loading: false, initialized: true });
+    set({ user: data.user, loading: false, initialized: true, unlocked: true });
     return { error: null };
   },
 
@@ -101,7 +107,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     await supabase.auth.signOut();
     await AsyncStorage.removeItem(SESSION_KEY);
     clearDataCache();
-    set({ user: null });
+    set({ user: null, unlocked: false });
   },
 
   setUser: (user) => {
@@ -111,6 +117,6 @@ export const useAuthStore = create<AuthState>((set) => ({
   clearSession: async () => {
     await AsyncStorage.removeItem(SESSION_KEY);
     clearDataCache();
-    set({ user: null });
+    set({ user: null, unlocked: false });
   },
 }));

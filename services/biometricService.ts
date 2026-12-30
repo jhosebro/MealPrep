@@ -1,5 +1,7 @@
 import * as LocalAuthentication from 'expo-local-authentication';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as SecureStore from 'expo-secure-store';
+import { Platform } from 'react-native';
 
 const BIOMETRIC_KEY = 'biometric_enabled';
 
@@ -15,21 +17,31 @@ export const biometricService = {
     }
   },
 
+  // El indicador vive en SecureStore (Keychain/Keystore): en AsyncStorage se podía borrar para saltar el bloqueo.
   async isEnabled(): Promise<boolean> {
+    if (Platform.OS === 'web') return false;
     try {
-      const value = await AsyncStorage.getItem(BIOMETRIC_KEY);
-      return value === 'true';
+      if ((await SecureStore.getItemAsync(BIOMETRIC_KEY)) === 'true') return true;
+      // Migración única desde AsyncStorage.
+      if ((await AsyncStorage.getItem(BIOMETRIC_KEY)) === 'true') {
+        await SecureStore.setItemAsync(BIOMETRIC_KEY, 'true');
+        await AsyncStorage.removeItem(BIOMETRIC_KEY);
+        return true;
+      }
+      return false;
     } catch {
       return false;
     }
   },
 
   async setEnabled(enabled: boolean): Promise<void> {
+    if (Platform.OS === 'web') return;
     if (enabled) {
-      await AsyncStorage.setItem(BIOMETRIC_KEY, 'true');
+      await SecureStore.setItemAsync(BIOMETRIC_KEY, 'true');
     } else {
-      await AsyncStorage.removeItem(BIOMETRIC_KEY);
+      await SecureStore.deleteItemAsync(BIOMETRIC_KEY);
     }
+    await AsyncStorage.removeItem(BIOMETRIC_KEY);
   },
 
   async authenticate(): Promise<boolean> {

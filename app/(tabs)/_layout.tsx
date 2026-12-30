@@ -1,5 +1,5 @@
-import { Tabs, useRouter } from 'expo-router';
-import React, { useEffect } from 'react';
+import { Tabs } from 'expo-router';
+import React from 'react';
 import { ActivityIndicator, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { HapticTab } from '@/components/haptic-tab';
@@ -7,31 +7,18 @@ import { IconSymbol } from '@/components/ui/icon-symbol';
 import { WebLayoutShell } from '@/components/web-layout-shell';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
-import { useAuthStore } from '@/stores/authStore';
+import { useRequireUnlocked } from '@/hooks/use-require-unlocked';
 import { BREAKPOINTS } from '@/types';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
   const scheme = (colorScheme ?? 'light') as 'light' | 'dark';
   const colors = Colors[scheme];
-  const { user, initialized, initialize } = useAuthStore();
-  const router = useRouter();
+  const ready = useRequireUnlocked();
   const { width } = useWindowDimensions();
   const hideTabBar = Platform.OS === 'web' && width > BREAKPOINTS.desktop;
 
-  useEffect(() => {
-    if (!initialized) {
-      initialize();
-    }
-  }, [initialized]);
-
-  useEffect(() => {
-    if (initialized && !user) {
-      router.replace('/(unauthenticated)/login');
-    }
-  }, [initialized, user]);
-
-  if (!initialized || !user) {
+  if (!ready) {
     return (
       <View style={[styles.loading, { backgroundColor: colors.background }]}>
         <ActivityIndicator size="large" color={colors.primary} />
