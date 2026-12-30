@@ -108,7 +108,9 @@ export default function LoginScreen() {
 
     await initialize();
 
-    if (!useAuthStore.getState().user) {
+    if (useAuthStore.getState().user) {
+      useAuthStore.getState().unlock();
+    } else {
       Alert.alert(
         'No se pudo restaurar la sesión',
         'Iniciá sesión con tu correo para guardar tu sesión de nuevo.'

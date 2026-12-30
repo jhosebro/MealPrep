@@ -1,25 +1,9 @@
-import { useAuthStore } from '@/stores/authStore';
-import { Stack, useRouter } from 'expo-router';
-import { useEffect } from 'react';
+import { useRequireUnlocked } from '@/hooks/use-require-unlocked';
+import { Stack } from 'expo-router';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 export default function FridgeLayout() {
-  const { user, initialized, initialize } = useAuthStore();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!initialized) {
-      initialize();
-    }
-  }, [initialized]);
-
-  useEffect(() => {
-    if (initialized && !user) {
-      router.replace('/(unauthenticated)/login');
-    }
-  }, [initialized, user]);
-
-  if (!initialized || !user) {
+  if (!useRequireUnlocked()) {
     return (
       <View style={styles.loading}>
         <ActivityIndicator size="large" />
