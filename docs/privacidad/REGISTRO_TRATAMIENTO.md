@@ -2,11 +2,11 @@
 
 > **Borrador** (issue #3, ISO/IEC 27701 7.2.8). Es un documento interno, no se publica. Actualízalo cuando cambie un flujo de datos.
 
-**Responsable:** [COMPLETAR] · **Última revisión:** [COMPLETAR fecha]
+**Responsable:** Jhoan Sebastian Rojas · **Última revisión:** 30 de diciembre de 2026
 
 | # | Actividad | Titulares | Datos | Finalidad | Base legal | Sistema / encargado | Ubicación | Retención | Medidas |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Registro e inicio de sesión | Usuarios | Email, hash de contraseña, metadatos de sesión | Autenticación | Autorización | Supabase Auth | [COMPLETAR región] | Cuenta activa; 24 meses de inactividad | TLS, sesión en SecureStore, JWT con expiración |
+| 1 | Registro e inicio de sesión | Usuarios | Email, hash de contraseña, metadatos de sesión | Autenticación | Autorización | Supabase Auth | EE. UU. (AWS us-east-1) | Cuenta activa; 24 meses de inactividad | TLS, sesión en SecureStore, JWT con expiración |
 | 2 | Inicio de sesión con Google | Usuarios | Nombre, email, ID de Google | Autenticación | Autorización | Google, Supabase Auth | EE. UU. / [región] | Igual que la 1 | OAuth con PKCE |
 | 3 | Inventario de la nevera | Usuarios | Productos, cantidades, fechas, precios | Gestión del inventario | Autorización | Supabase DB (`fridge_items`) | [región] | Igual que la 1 | RLS por `user_id` |
 | 4 | Recetas | Usuarios | Recetas guardadas | Sugerencias | Autorización | Supabase DB (`saved_recipes`) | [región] | Igual que la 1 | RLS por `user_id` |
@@ -23,7 +23,7 @@
 | Acceso / portabilidad | *Exportar mis datos* (`accountService.exportMyData`) |
 | Supresión | *Eliminar cuenta* (`delete_my_account`, migraciones 006 y 007) |
 | Rectificación | Edición desde la app; email para lo demás |
-| Consultas y reclamos | [COMPLETAR correo]. 10 / 15 días hábiles |
+| Consultas y reclamos | jhosebro2108@gmail.com. 10 / 15 días hábiles |
 
 ## Pendientes
 

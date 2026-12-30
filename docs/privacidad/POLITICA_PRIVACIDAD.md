@@ -1,16 +1,15 @@
 # Política de tratamiento de datos personales — MealPrep
 
-> **Borrador** (issue #3). Completa los campos `[COMPLETAR]` y haz que lo revise alguien con formación legal antes de publicarlo.
+> **Borrador** (issue #3). Haz que lo revise alguien con formación legal antes de publicarlo.
 > Marco: Ley 1581 de 2012, Decreto 1377 de 2013 (Colombia) e ISO/IEC 27701.
 
-**Última actualización:** [COMPLETAR fecha]
+**Última actualización:** 30 de diciembre de 2026
 
 ## 1. Responsable del tratamiento
 
-- Nombre o razón social: [COMPLETAR]
-- Identificación (C.C. / NIT): [COMPLETAR]
-- Domicilio: [COMPLETAR]
-- Correo para temas de privacidad: [COMPLETAR]
+- Nombre o razón social: Jhoan Sebastian Rojas
+- Domicilio: Virtual
+- Correo para temas de privacidad: jhosebro2108@gmail.com
 
 ## 2. Datos que tratamos
 
@@ -39,20 +38,20 @@ Tratamos tus datos con tu **autorización**, que das al crear la cuenta, y solo 
 | Open Food Facts (tercero) | Solo el código de barras que escaneas | Identificar el producto. No se envía ningún dato tuyo |
 | OpenAI / ChatGPT (tercero) | Solo la lista de ingredientes, y solo si pulsas "Generar con IA" | Se abre ChatGPT en tu navegador. Desde ese momento aplica la política de OpenAI |
 
-Algunos encargados alojan datos fuera de Colombia (transferencia internacional, art. 26 Ley 1581). [COMPLETAR: región del proyecto Supabase]
+Algunos encargados alojan datos fuera de Colombia (transferencia internacional, art. 26 Ley 1581). El proyecto de Supabase está en EE. UU. (AWS us-east-1).
 
 ## 5. Cuánto tiempo guardamos los datos
 
 - Mientras tengas la cuenta activa.
 - **Cuentas inactivas:** se borran automáticamente tras **24 meses** sin actividad (sin inicio de sesión ni uso de la app).
-- **Al eliminar tu cuenta** desde la app se borran de inmediato todos tus datos. Pueden quedar en las copias de seguridad de Supabase hasta que estas caduquen ([COMPLETAR: días de retención de backups/PITR]).
+- **Al eliminar tu cuenta** desde la app se borran de inmediato todos tus datos. En el plan actual de Supabase no tenemos copias de seguridad programadas que se puedan restaurar. Si las activamos (plan Pro: hasta 7 días), tus datos podrían quedar en ellas hasta que caduquen, y actualizaremos esta política.
 
 ## 6. Tus derechos
 
 Puedes conocer, actualizar, rectificar y suprimir tus datos, revocar la autorización, pedir prueba de ella y presentar quejas ante la **Superintendencia de Industria y Comercio (SIC)**.
 
 - **Desde la app:** *Inicio → Exportar mis datos* (copia en JSON) y *Eliminar cuenta*.
-- **Por correo:** [COMPLETAR correo]. Respondemos consultas en máximo 10 días hábiles y reclamos en máximo 15 días hábiles (arts. 14 y 15 Ley 1581).
+- **Por correo:** jhosebro2108@gmail.com. Respondemos consultas en máximo 10 días hábiles y reclamos en máximo 15 días hábiles (arts. 14 y 15 Ley 1581).
 
 ## 7. Seguridad
 
